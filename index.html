@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexa Scam Shield & Style Studio</title><meta name="description" content="Check fake scam messages, stylish names, DP frames, WhatsApp status and captions. Free by Nexa Creative Studio.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3d2e">
+<style>body{font-family:system-ui,Arial;margin:0;background:#f4f7f5;color:#123}header{background:#0b3d2e;color:#fff;padding:18px;text-align:center}h1{margin:0;font-size:24px}.sub{opacity:.9;font-size:14px}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:10px}nav button{padding:9px 12px;border:0;border-radius:20px;background:#dcebe3;cursor:pointer;font-weight:600}nav button.on{background:#0b3d2e;color:#fff}main{max-width:760px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}textarea,input,select{width:100%;padding:11px;border:1px solid #bbb;border-radius:9px;box-sizing:border-box;margin:6px 0;font-size:16px}.btn{background:#128c4a;color:#fff;border:0;padding:12px 16px;border-radius:9px;font-weight:700;cursor:pointer;margin:4px 2px}.btn2{background:#e7f0ea;color:#0b3d2e}.risk{font-size:21px;font-weight:800}.high{color:#c00}.med{color:#d97706}.low{color:#128c4a}.item{display:flex;justify-content:space-between;gap:8px;padding:10px;border:1px solid #e3e3e3;border-radius:9px;margin:6px 0;word-break:break-all}canvas{max-width:100%;border-radius:12px;background:#ddd}.wa{position:fixed;right:14px;bottom:14px;background:#25D366;color:#fff;padding:12px 15px;border-radius:24px;text-decoration:none;font-weight:700;box-shadow:0 2px 8px #0004}small{color:#555}</style></head>
+<body><header><h1>Nexa Scam Shield</h1><div class="sub">Check fake messages before you tap, pay or share a code. Free by Nexa Creative Studio.</div></header>
+<nav><button class="on" onclick="tab('shield',this)">Scam Check</button><button onclick="tab('name',this)">Stylish Name</button><button onclick="tab('dp',this)">DP Frame</button><button onclick="tab('status',this)">Status Maker</button><button onclick="tab('cap',this)">Caption</button></nav>
+<main>
+<section id="shield"><div class="card"><h2>Paste a suspicious message</h2>
+<textarea id="msg" rows="5" placeholder="Paste SMS / WhatsApp message here..."></textarea>
+<button class="btn" onclick="check()">Check Message</button>
+<button class="btn btn2" onclick="example()">Try an example</button>
+<div id="result"></div></div>
+<div class="card"><h3>Golden rules</h3><ul><li>Never share OTP / 6-digit code with anyone.</li><li>Bank, police or courier never ask payment by a message link.</li><li>Urgent + link + payment = stop and verify on the official number.</li><li>Family asking money on a new number? Call their old number first.</li></ul>
+<button class="btn" onclick="shareWarn()">Share warning on WhatsApp</button></div></section>
+<section id="name" hidden><div class="card"><h2>Stylish Name Generator</h2><input id="nm" placeholder="Type your name"><button class="btn" onclick="names()">Generate</button><div id="names"></div></div></section>
+<section id="dp" hidden><div class="card"><h2>DP Frame Maker</h2><input type="file" id="photo" accept="image/*">
+<select id="frame"><option value="#128c4a">Green Frame</option><option value="#d4af37">Gold Frame</option><option value="#2563eb">Blue Frame</option><option value="#db2777">Pink Frame</option></select>
+<canvas id="dpc" width="800" height="800"></canvas><br><button class="btn" onclick="drawDP()">Make DP</button><button class="btn btn2" onclick="dl('dpc','nexa-dp.png')">Download PNG</button></div></section>
+<section id="status" hidden><div class="card"><h2>WhatsApp Status Maker</h2><textarea id="quote" rows="3">Hard work beats luck when luck does not work hard.</textarea>
+<select id="bg"><option value="#0b3d2e">Green</option><option value="#111827">Black</option><option value="#7c2d12">Brown</option><option value="#1e3a8a">Blue</option></select>
+<canvas id="stc" width="1080" height="1920" style="max-height:480px"></canvas><br><button class="btn" onclick="drawStatus()">Make Status</button><button class="btn btn2" onclick="dl('stc','nexa-status.png')">Download PNG</button></div></section>
+<section id="cap" hidden><div class="card"><h2>Caption + Hashtag Generator</h2><input id="topic" placeholder="Topic, e.g. salon haircut, shop sale, travel">
+<select id="plat"><option>Instagram</option><option>TikTok</option></select>
+<button class="btn" onclick="caps()">Generate</button><div id="caps"></div></div></section>
+<p><small>Scam Shield gives warning signs only, not a guarantee. Always verify on the official number. Made by Nexa Creative Studio.</small></p>
+</main>
+<a class="wa" target="_blank" href="https://wa.me/923030058814?text=Assalamu%20Alaikum%2C%20I%20want%20a%20logo%20%2F%20design%20from%20Nexa">Logo / Design on WhatsApp</a>
+<script>
+const $=id=>document.getElementById(id);
+function tab(id,b){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=id);document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function example(){$('msg').value='URGENT: Your bank account is blocked. Verify now and share the 6 digit code sent to your number: http://bank-verify-now.example'}
+const rules=[
+[/share.*(code|otp)|(otp|code|pin|password).*(share|send|tell|bata)/i,35,'Asks for OTP/code - never share it'],
+[/https?:\/\/|bit\.ly|tinyurl|\.xyz|\.top|\.click/i,20,'Contains a link - fake sites copy bank/courier pages'],
+[/urgent|immediately|blocked|suspended|last chance|expire/i,15,'Urgent pressure so you act without thinking'],
+[/bank|account|wallet|jazzcash|easypaisa/i,12,'Mentions bank/wallet - verify on official app/number'],
+[/parcel|courier|delivery|challan|fine|police|fia|case|court/i,15,'Parcel/challan/police story is a common scam'],
+[/prize|won|winner|lottery|free money|earn.*daily|guaranteed profit/i,18,'Prize/easy money promise'],
+[/bisp|ehsaas|government payment/i,15,'Government payment story - genuine BISP only from 8171'],
+[/pay|payment|transfer|fee|deposit/i,10,'Asks for payment/transfer'],
+[/new number|number change|hospital/i,15,'Family/emergency on new number trick']];
+let lastVerdict='';
+function check(){let t=$('msg').value.trim();if(!t){alert('Paste a message first');return}
+let score=0,reasons=[];rules.forEach(r=>{if(r[0].test(t)){score+=r[1];reasons.push(r[2])}});
+score=Math.min(score,100);let cls=score>=50?'high':score>=25?'med':'low';
+let verdict=score>=50?'HIGH RISK - likely scam. Do not tap, pay or share any code.':score>=25?'CAUTION - warning signs found. Verify on the official number first.':'LOW RISK - few warning signs, still verify before paying.';
+lastVerdict=verdict+' Risk score '+score+'/100.';
+$('result').innerHTML='<p class="risk '+cls+'">'+score+'/100 - '+verdict+'</p>'+(reasons.length?'<ul>'+reasons.map(r=>'<li>'+r+'</li>').join('')+'</ul>':'<p>No common scam signs found.</p>')+'<button class="btn" onclick="shareWarn()">Warn family on WhatsApp</button>'}
+function shareWarn(){let text='Scam warning: '+(lastVerdict||'Never share OTP/code. Urgent message + link + payment = scam.')+' Check any suspicious message free here: '+location.href+' - Nexa Scam Shield';open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
+const maps=[s=>s.split('').map(c=>{let o=c.charCodeAt(0);return o>=65&&o<=90?String.fromCodePoint(0x1D400+o-65):o>=97&&o<=122?String.fromCodePoint(0x1D41A+o-97):c}).join(''),
+s=>s.split('').map(c=>{let o=c.charCodeAt(0);return o>=65&&o<=90?String.fromCodePoint(0x1D5D4+o-65):o>=97&&o<=122?String.fromCodePoint(0x1D5EE+o-97):c}).join(''),
+s=>'꧁༺ '+s+' ༻꧂',s=>'★ '+s+' ★',s=>'『 '+s+' 』',s=>'•°• '+s+' •°•',s=>'♛ '+s+' ♛',s=>'彡 '+s+' 彡'];
+function names(){let n=$('nm').value.trim()||'Ali';$('names').innerHTML=maps.map(m=>{let v=m(n);return '<div class="item"><span>'+v+'</span><button class="btn btn2" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent=\'Copied\'">Copy</button></div>'}).join('')}
+let img=null;$('photo').onchange=e=>{let f=e.target.files[0];if(!f)return;img=new Image();img.onload=drawDP;img.src=URL.createObjectURL(f)};
+function drawDP(){let c=$('dpc'),x=c.getContext('2d');x.fillStyle='#eee';x.fillRect(0,0,800,800);
+if(img){let s=Math.max(800/img.width,800/img.height);x.drawImage(img,(800-img.width*s)/2,(800-img.height*s)/2,img.width*s,img.height*s)}
+x.strokeStyle=$('frame').value;x.lineWidth=36;x.beginPath();x.arc(400,400,378,0,7);x.stroke();
+x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,730,800,70);x.fillStyle='#fff';x.font='bold 34px Arial';x.textAlign='center';x.fillText('Nexa Creative Studio',400,775)}
+function drawStatus(){let c=$('stc'),x=c.getContext('2d');x.fillStyle=$('bg').value;x.fillRect(0,0,1080,1920);
+x.fillStyle='#fff';x.font='bold 72px Arial';x.textAlign='center';let words=$('quote').value.split(' '),lines=[],line='';
+words.forEach(w=>{if((line+' '+w).length>22){lines.push(line);line=w}else line=line?line+' '+w:w});lines.push(line);
+lines.forEach((l,i)=>x.fillText(l,540,820+i*95));x.font='40px Arial';x.fillText('Nexa Creative Studio',540,1780)}
+function dl(id,name){let a=document.createElement('a');a.download=name;a.href=$(id).toDataURL('image/png');a.click()}
+function caps(){let t=$('topic').value.trim()||'small business';let tags='#'+t.replace(/[^a-z0-9 ]/gi,'').split(' ').filter(Boolean).join(' #')+' #SmallBusiness #NexaCreativeStudio #Viral #Reels';
+let list=['New '+t+' alert! Quality you can see, price you will love. DM to order. '+tags,'POV: you found the best '+t+' in town. Save this post! '+tags,'Your support means everything. Fresh '+t+', made with care. '+tags];
+$('caps').innerHTML=list.map(v=>'<div class="item"><span>'+v+'</span><button class="btn btn2" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent=\'Copied\'">Copy</button></div>').join('')}
+drawDP();drawStatus();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
